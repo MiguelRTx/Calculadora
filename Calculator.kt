@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -19,15 +18,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.practicacalculadora.ui.theme.PracticaCalculadoraTheme
-import kotlin.div
-import kotlin.times
 
 @Composable
 fun Calculator(modifier: Modifier = Modifier) {
     var result by remember { mutableStateOf("") }
     var prevNumber by remember { mutableIntStateOf(0) }
     var currentOperation by remember { mutableStateOf("") }
-    var memoryValue by remember { mutableStateOf( 0) }
+    var memoryValue by remember { mutableIntStateOf( 0) }
     Column(
         modifier = modifier
             .padding(8.dp)
@@ -77,10 +74,10 @@ fun Calculator(modifier: Modifier = Modifier) {
                     "-" -> operationResult = prevNumber - currentNumber
                     "x" -> operationResult = prevNumber * currentNumber
                     "/" -> {
-                        if (currentNumber != 0) {
-                            operationResult = prevNumber / currentNumber
+                        operationResult = if (currentNumber != 0) {
+                            prevNumber / currentNumber
                         } else {
-                            operationResult = 0 // Avoid division by zero
+                            0 // Avoid division by zero
                         }
                     }
                     "MC" -> operationResult
@@ -94,9 +91,6 @@ fun Calculator(modifier: Modifier = Modifier) {
             onClearOneClick = {
                 result = result.substring(0, result.length - 1)
             },
-            onClearAllClick = {
-                result = ""
-            }
         )
     }
 }
@@ -104,8 +98,7 @@ fun Calculator(modifier: Modifier = Modifier) {
 @Composable
 fun ClearOperationsPanel(
     onClearOneClick: () -> Unit = {},
-    onClearAllClick: () -> Unit = {},
-    modifier: Modifier = Modifier
+    onClearAllClick: () -> Unit = {}
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -131,8 +124,7 @@ fun ClearOperationsPanel(
 @Composable
 fun OperationsPanel(
     selectOperationType: (operation: String) -> Unit,
-    onEqualsClick: () -> Unit = {},
-    modifier: Modifier = Modifier
+    onEqualsClick: () -> Unit = {}
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -186,8 +178,7 @@ fun OperationsPanel(
 
 @Composable
 fun NumberPanel(
-    onNumberClick: (num: String) -> Unit,
-    modifier: Modifier = Modifier
+    onNumberClick: (num: String) -> Unit
 ) {
     Row (
         horizontalArrangement = Arrangement.spacedBy(8.dp)
